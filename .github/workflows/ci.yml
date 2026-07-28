@@ -41,4 +41,4 @@ jobs:
 
       - name: Dependency vulnerability scan
         run: ./gradlew dependencyCheckAnalyze --no-daemon
-        continue-on-error: true
+        continue-on-error: false

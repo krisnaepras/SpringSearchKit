@@ -5,6 +5,7 @@ import co.elastic.clients.elasticsearch._types.mapping.DynamicMapping;
 import co.elastic.clients.elasticsearch._types.mapping.Property;
 import co.elastic.clients.elasticsearch._types.mapping.TypeMapping;
 import co.elastic.clients.elasticsearch.indices.*;
+import io.github.springsearchkit.core.config.SearchKitProperties;
 import io.github.springsearchkit.core.model.FieldDefinition;
 import io.github.springsearchkit.core.model.FieldType;
 import io.github.springsearchkit.core.model.IndexDefinition;
@@ -23,10 +24,12 @@ public class IndexManagementService {
 
     private final ElasticsearchClient client;
     private final IndexRegistry registry;
+    private final SearchKitProperties properties;
 
-    public IndexManagementService(ElasticsearchClient client, IndexRegistry registry) {
+    public IndexManagementService(ElasticsearchClient client, IndexRegistry registry, SearchKitProperties properties) {
         this.client = client;
         this.registry = registry;
+        this.properties = properties;
     }
 
     /**
@@ -117,6 +120,10 @@ public class IndexManagementService {
      * (FR-03: delete index tidak tersedia melalui public endpoint secara default)
      */
     public void deleteIndex(String physicalIndex) throws IOException {
+        if (!properties.getManagement().isDestructiveOperationsEnabled()) {
+            throw new IllegalStateException(
+                    "Destructive operations are disabled. Set 'spring-search-kit.management.destructive-operations-enabled=true' to enable.");
+        }
         DeleteIndexRequest request = DeleteIndexRequest.of(r -> r.index(physicalIndex));
         client.indices().delete(request);
     }

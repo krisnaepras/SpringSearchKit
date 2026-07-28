@@ -10,6 +10,7 @@ import co.elastic.clients.elasticsearch.core.search.HighlightField;
 import co.elastic.clients.elasticsearch.core.search.SourceConfig;
 import co.elastic.clients.elasticsearch.core.search.SourceFilter;
 import co.elastic.clients.util.NamedValue;
+import io.github.springsearchkit.core.config.SearchKitProperties;
 import io.github.springsearchkit.core.model.IndexDefinition;
 import io.github.springsearchkit.core.search.SearchQuery;
 import io.github.springsearchkit.core.search.SearchResult;
@@ -22,10 +23,12 @@ public class SearchService {
 
     private final ElasticsearchClient client;
     private final IndexRegistry registry;
+    private final int maxPageSize;
 
-    public SearchService(ElasticsearchClient client, IndexRegistry registry) {
+    public SearchService(ElasticsearchClient client, IndexRegistry registry, SearchKitProperties properties) {
         this.client = client;
         this.registry = registry;
+        this.maxPageSize = properties.getSearch().getMaxPageSize();
     }
 
     public SearchResult search(String indexAlias, SearchQuery request) throws IOException {
@@ -53,9 +56,10 @@ public class SearchService {
                 sr.query(Query.of(q -> q.matchAll(MatchAllQuery.of(m -> m))));
             }
 
-            int from = request.getPage() * request.getSize();
+            int clampedSize = Math.min(request.getSize(), maxPageSize);
+            int from = Math.max(request.getPage(), 0) * clampedSize;
             sr.from(from);
-            sr.size(request.getSize());
+            sr.size(clampedSize);
 
             if (request.getSort() != null && !request.getSort().isEmpty()) {
                 sr.sort(request.getSort().stream()

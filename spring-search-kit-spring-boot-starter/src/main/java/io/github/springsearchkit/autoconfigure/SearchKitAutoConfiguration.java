@@ -2,6 +2,7 @@ package io.github.springsearchkit.autoconfigure;
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import io.github.springsearchkit.autoconfigure.health.SearchKitHealthIndicator;
+import io.github.springsearchkit.autoconfigure.metrics.SearchKitMetricsBinder;
 import io.github.springsearchkit.core.config.SearchKitProperties;
 import io.github.springsearchkit.es.config.ElasticsearchClientConfig;
 import io.github.springsearchkit.es.service.BulkIndexingService;
@@ -29,7 +30,7 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnProperty(prefix = "spring-search-kit", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class SearchKitAutoConfiguration {
 
-    @Bean
+    @Bean(destroyMethod = "close")
     @ConditionalOnMissingBean
     @ConditionalOnClass(ElasticsearchClient.class)
     public ElasticsearchClient elasticsearchClient(SearchKitProperties properties) {
@@ -40,6 +41,13 @@ public class SearchKitAutoConfiguration {
     @ConditionalOnMissingBean
     public SearchKitHealthIndicator searchKitHealthIndicator(ElasticsearchClient client) {
         return new SearchKitHealthIndicator(client);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public SearchKitMetricsBinder searchKitMetricsBinder(
+            io.micrometer.core.instrument.MeterRegistry meterRegistry) {
+        return new SearchKitMetricsBinder(meterRegistry);
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -55,8 +63,8 @@ public class SearchKitAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public IndexManagementService indexManagementService(
-            ElasticsearchClient client, IndexRegistry registry) {
-        return new IndexManagementService(client, registry);
+            ElasticsearchClient client, IndexRegistry registry, SearchKitProperties properties) {
+        return new IndexManagementService(client, registry, properties);
     }
 
     @Bean
@@ -75,8 +83,8 @@ public class SearchKitAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public SearchService searchService(
-            ElasticsearchClient client, IndexRegistry registry) {
-        return new SearchService(client, registry);
+            ElasticsearchClient client, IndexRegistry registry, SearchKitProperties properties) {
+        return new SearchService(client, registry, properties);
     }
 
     @Bean

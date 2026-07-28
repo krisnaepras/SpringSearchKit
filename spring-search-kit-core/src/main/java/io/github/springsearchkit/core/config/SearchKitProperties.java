@@ -7,6 +7,7 @@ import io.github.springsearchkit.core.model.RefreshPolicy;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ import java.util.Map;
  * <p>Sesuai PRD section 16 — semua opsi konfigurasi MVP.
  */
 @ConfigurationProperties(prefix = "spring-search-kit")
+@Validated
 public class SearchKitProperties {
 
     private boolean enabled = true;
