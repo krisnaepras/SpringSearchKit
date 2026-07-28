@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: spring-search-kit
+
+spring-search-kit:
+  elasticsearch:
+    uris:
+      - http://localhost:9200
+    username: ${ELASTICSEARCH_USERNAME:}
+    password: ${ELASTICSEARCH_PASSWORD:}
+    connection-timeout: 3s
+    socket-timeout: 10s
+
+  api:
+    enabled: true
+    base-path: /api/v1
+    max-request-size: 10MB
+    swagger-ui-enabled: true
+
+  search:
+    default-page-size: 20
+    max-page-size: 100
+    empty-query-behavior: match-all
+    default-operator: and
+    timeout: 2s
+
+  indexing:
+    batch-size: 500
+    max-concurrency: 2
+    max-retries: 3
+    initial-backoff: 500ms
+    refresh-policy: none
+
+  management:
+    destructive-operations-enabled: false
+    expose-physical-index-name: false
