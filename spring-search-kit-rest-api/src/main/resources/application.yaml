@@ -2,12 +2,6 @@ spring:
   application:
     name: spring-search-kit
 
-info:
-  application:
-    name: SpringSearchKit
-    version: @project.version@
-    description: Open-source search infrastructure toolkit for Spring Boot applications
-
 management:
   info:
     env:
