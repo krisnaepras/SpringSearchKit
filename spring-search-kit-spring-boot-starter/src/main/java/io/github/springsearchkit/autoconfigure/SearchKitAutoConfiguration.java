@@ -25,6 +25,7 @@ import org.springframework.context.annotation.Bean;
  */
 @AutoConfiguration
 @EnableConfigurationProperties(SearchKitProperties.class)
+@ConditionalOnClass(ElasticsearchClient.class)
 @ConditionalOnProperty(prefix = "spring-search-kit", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class SearchKitAutoConfiguration {
 
