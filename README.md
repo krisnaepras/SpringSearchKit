@@ -1,9 +1,11 @@
 # SpringSearchKit
 
+[![CI](https://github.com/krisnaepras/SpringSearchKit/actions/workflows/ci.yml/badge.svg)](https://github.com/krisnaepras/SpringSearchKit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-25%2B-orange)](https://jdk.java.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-brightgreen)](https://spring.io/projects/spring-boot)
 [![Elasticsearch](https://img.shields.io/badge/Elasticsearch-9.4.2-success)](https://www.elastic.co/elasticsearch/)
+[![GitHub Release](https://img.shields.io/github/v/release/krisnaepras/SpringSearchKit)](https://github.com/krisnaepras/SpringSearchKit/releases)
 
 **SpringSearchKit** adalah Spring Boot Starter yang menyediakan search infrastructure berbasis Elasticsearch — tanpa harus membangun query builder, filter, sorting, pagination, highlighting, bulk indexing, dan reindexing dari awal.
 
@@ -32,27 +34,39 @@ Tersedia dalam dua bentuk:
 
 ### 1. Tambahkan dependency
 
+> ⚠️ **Pre-release**: `v0.1.0` masih dalam pengembangan. Untuk menggunakan, tambahkan repository JitPack.
+
 **Gradle Kotlin DSL:**
 
 ```kotlin
 repositories {
     mavenCentral()
+    maven { url = uri("https://jitpack.io") }
 }
 
 dependencies {
-    implementation("io.github.springsearchkit:spring-search-kit-spring-boot-starter:0.1.0")
+    implementation("com.github.krisnaepras:SpringSearchKit:0.1.0")
 }
 ```
 
 **Maven:**
 
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>io.github.springsearchkit</groupId>
-    <artifactId>spring-search-kit-spring-boot-starter</artifactId>
+    <groupId>com.github.krisnaepras</groupId>
+    <artifactId>SpringSearchKit</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
+
+> 📦 Setelah rilis resmi, cukup dari Maven Central tanpa repository tambahan.
 
 ### 2. Jalankan Elasticsearch
 
