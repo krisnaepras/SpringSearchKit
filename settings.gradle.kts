@@ -6,5 +6,6 @@ include(
     "spring-search-kit-spring-boot-starter",
     "spring-search-kit-rest-api",
     "spring-search-kit-test-support",
-    "spring-search-kit-bom"
+    "spring-search-kit-bom",
+    "spring-search-kit-examples:product-catalog"
 )

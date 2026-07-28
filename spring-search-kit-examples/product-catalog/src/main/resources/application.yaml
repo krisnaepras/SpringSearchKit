@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: product-catalog
+
+spring-search-kit:
+  elasticsearch:
+    uris:
+      - http://localhost:9200
+
+  indexes:
+    products:
+      alias: products
+      version: 1
+      shards: 1
+      replicas: 0
+      strict: true
+      fields:
+        name:
+          type: text
+          searchable: true
+          boost: 3.0
+        description:
+          type: text
+          searchable: true
+        category:
+          type: keyword
+          filterable: true
+        brand:
+          type: keyword
+          filterable: true
+        price:
+          type: double
+          filterable: true
+          sortable: true
+        createdAt:
+          type: date
+          filterable: true
+          sortable: true
